@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  crawler-system:
+    build: .
+    container_name: penetration-crawler
+    restart: unless-stopped
+    environment:
+      - PYTHONPATH=/app
+      - TZ=Asia/Shanghai
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config
+    ports:
+      - "8080:8080"  # 如果有 Web 界面
+    command: python main.py --help
+    networks:
+      - crawler-network
+
+  # Redis 缓存 (可选)
+  redis:
+    image: redis:7-alpine
+    container_name: crawler-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    networks:
+      - crawler-network
+
+  # PostgreSQL 数据库 (可选)
+  postgres:
+    image: postgres:15-alpine
+    container_name: crawler-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: crawler_data
+      POSTGRES_USER: crawler
+      POSTGRES_PASSWORD: crawler_password_2024
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - crawler-network
+
+  # Web 管理界面 (可选)
+  web-ui:
+    build:
+      context: .
+      dockerfile: Dockerfile.web
+    container_name: crawler-web
+    restart: unless-stopped
+    ports:
+      - "8888:8888"
+    depends_on:
+      - crawler-system
+      - postgres
+    environment:
+      - DATABASE_URL=postgresql://crawler:crawler_password_2024@postgres:5432/crawler_data
+    networks:
+      - crawler-network
+
+volumes:
+  redis-data:
+  postgres-data:
+
+networks:
+  crawler-network:
+    driver: bridge

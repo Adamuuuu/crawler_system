@@ -1,0 +1,52 @@
+# 核心爬虫框架
+requests>=2.31.0
+scrapy>=2.10.0
+selenium>=4.15.0
+beautifulsoup4>=4.12.0
+lxml>=4.9.0
+
+# 反反爬虫检测
+fake-useragent>=1.4.0
+undetected-chromedriver>=3.5.0
+httpx>=0.25.0
+curl-cffi>=0.5.0
+
+# 数据处理和存储
+pandas>=2.1.0
+sqlalchemy>=2.0.0
+redis>=5.0.0
+pymongo>=4.5.0
+
+# 网络和代理
+requests-toolbelt>=1.0.0
+pysocks>=1.7.0
+urllib3>=2.0.0
+
+# 图像处理（验证码识别）
+pillow>=10.0.0
+opencv-python>=4.8.0
+pytesseract>=0.3.0
+
+# 异步处理
+aiohttp>=3.8.0
+asyncio
+
+# 日志和监控
+loguru>=0.7.0
+tqdm>=4.66.0
+
+# 配置管理
+pyyaml>=6.0
+python-dotenv>=1.0.0
+
+# 加密和编码
+cryptography>=41.0.0
+base64
+
+# 机器学习（内容识别）
+scikit-learn>=1.3.0
+transformers>=4.35.0
+
+# 其他工具
+chardet>=5.2.0
+packaging>=23.0
